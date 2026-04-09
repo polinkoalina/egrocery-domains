@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Консалтинговые компетенции: e-grocery / дарксторы</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Verdana, Geneva, sans-serif;
+            background: #fff;
+            color: #1a1a1a;
+            line-height: 1.5;
+        }
+
+        /* Hero */
+        .hero {
+            background: #000;
+            color: #fff;
+            padding: 120px 60px 80px;
+            min-height: 50vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            font-weight: 900;
+            line-height: 1.1;
+            max-width: 900px;
+            letter-spacing: -1px;
+        }
+
+        .hero .subtitle {
+            margin-top: 24px;
+            font-size: 16px;
+            font-weight: 400;
+            opacity: 0.6;
+        }
+
+        /* Nav */
+        .nav {
+            position: sticky;
+            top: 0;
+            background: #fff;
+            border-bottom: 2px solid #000;
+            padding: 0 60px;
+            z-index: 100;
+            overflow-x: auto;
+            white-space: nowrap;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .nav-inner {
+            display: flex;
+            gap: 0;
+        }
+
+        .nav a {
+            display: inline-block;
+            padding: 14px 20px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #1a1a1a;
+            text-decoration: none;
+            border-bottom: 3px solid transparent;
+            transition: border-color 0.2s, color 0.2s;
+            flex-shrink: 0;
+        }
+
+        .nav a:hover,
+        .nav a.active {
+            border-bottom-color: #00a651;
+            color: #00a651;
+        }
+
+        /* Sections */
+        .content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 60px;
+        }
+
+        .domain-section {
+            padding: 80px 0 60px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .domain-section:last-child {
+            border-bottom: none;
+        }
+
+        .domain-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 24px;
+            margin-bottom: 16px;
+        }
+
+        .domain-number {
+            flex-shrink: 0;
+            width: 52px;
+            height: 52px;
+            background: #000;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: 900;
+        }
+
+        .domain-title {
+            font-size: 28px;
+            font-weight: 900;
+            line-height: 1.2;
+            letter-spacing: -0.5px;
+        }
+
+        .domain-description {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 32px;
+            max-width: 800px;
+            line-height: 1.6;
+            padding-left: 76px;
+        }
+
+        .domain-items {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px 40px;
+            padding-left: 76px;
+        }
+
+        .domain-item {
+            font-size: 13px;
+            line-height: 1.5;
+            padding: 10px 0;
+            padding-left: 16px;
+            position: relative;
+            border-left: 3px solid #000;
+        }
+
+        .domain-item:hover {
+            border-left-color: #00a651;
+        }
+
+        /* Subsection headers within marketplace domain */
+        .subsection-title {
+            font-size: 14px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 24px;
+            margin-bottom: 8px;
+            padding-left: 76px;
+            color: #00a651;
+        }
+
+        .subsection-title:first-of-type {
+            margin-top: 0;
+        }
+
+        /* Groups */
+        .group-label {
+            grid-column: 1 / -1;
+            font-size: 12px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #00a651;
+            padding-top: 16px;
+            border-left: none;
+        }
+
+        /* Footer */
+        .footer {
+            background: #000;
+            color: #fff;
+            padding: 60px;
+            text-align: center;
+        }
+
+        .footer p {
+            font-size: 13px;
+            opacity: 0.5;
+        }
+
+        /* Category pills */
+        .categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 40px 60px;
+            max-width: 1320px;
+            margin: 0 auto;
+        }
+
+        .cat-pill {
+            display: inline-block;
+            padding: 8px 16px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border: 2px solid #000;
+            text-decoration: none;
+            color: #000;
+            transition: all 0.2s;
+        }
+
+        .cat-pill:hover {
+            background: #000;
+            color: #fff;
+        }
+
+        .cat-pill.green {
+            border-color: #00a651;
+            color: #00a651;
+        }
+
+        .cat-pill.green:hover {
+            background: #00a651;
+            color: #fff;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .hero {
+                padding: 80px 30px 50px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .nav {
+                padding: 0 20px;
+            }
+
+            .content {
+                padding: 0 30px;
+            }
+
+            .domain-items {
+                grid-template-columns: 1fr;
+                padding-left: 0;
+            }
+
+            .domain-description {
+                padding-left: 0;
+            }
+
+            .domain-header {
+                gap: 16px;
+            }
+
+            .domain-number {
+                width: 40px;
+                height: 40px;
+                font-size: 18px;
+            }
+
+            .domain-title {
+                font-size: 22px;
+            }
+
+            .subsection-title {
+                padding-left: 0;
+            }
+
+            .categories {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<section class="hero">
+    <h1>Консалтинговые компетенции: e-grocery / дарксторы</h1>
+    <p class="subtitle">24 домена экспертизы</p>
+</section>
+
+<nav class="nav">
+    <div class="nav-inner">
+        <a href="#s1">Стратегия</a>
+        <a href="#s2">Финансы</a>
+        <a href="#s3">Даркстор</a>
+        <a href="#s4">Склад</a>
+        <a href="#s5">Сборка</a>
+        <a href="#s7">Доставка</a>
+        <a href="#s9">Кухня</a>
+        <a href="#s10">Продукт</a>
+        <a href="#s13">Ассортимент</a>
+        <a href="#s16">Маркетинг</a>
+        <a href="#s18">Поддержка</a>
+        <a href="#s20">HR</a>
+        <a href="#s21">Аналитика</a>
+        <a href="#s23">IT</a>
+        <a href="#s24">Обучение</a>
+    </div>
+</nav>
+
+<div class="content">
+
+    <!-- 1 -->
+    <section class="domain-section" id="s1">
+        <div class="domain-header">
+            <div class="domain-number">1</div>
+            <div class="domain-title">Стратегия онлайн-канала</div>
+        </div>
+        <p class="domain-description">Разработка стратегии выхода ритейлера в онлайн или развития существующего онлайн-канала. Выбор модели, оценка рынка, план масштабирования.</p>
+        <div class="domain-items">
+            <div class="domain-item">Выбор модели онлайн-канала: даркстор, сборка из магазинов, агрегаторы, гибрид</div>
+            <div class="domain-item">Анализ рынка и конкурентной среды (бенчмарки по качеству сборки, скорости, потолку заказов, ассортименту)</div>
+            <div class="domain-item">Гео-аналитика: оценка потенциала локаций, зоны покрытия, плотность спроса</div>
+            <div class="domain-item">Стратегия масштабирования (от 1 до N точек)</div>
+            <div class="domain-item">Стратегия выхода на новые регионы и рынки</div>
+            <div class="domain-item">Определение целевых операционных и бизнес-показателей</div>
+        </div>
+    </section>
+
+    <!-- 2 -->
+    <section class="domain-section" id="s2">
+        <div class="domain-header">
+            <div class="domain-number">2</div>
+            <div class="domain-title">Финансовое моделирование и юнит-экономика</div>
+        </div>
+        <p class="domain-description">Построение финансовых моделей для онлайн-канала. P&L, юнит-экономика, оценка инвестиций и сроков окупаемости.</p>
+        <div class="domain-items">
+            <div class="domain-item">Построение P&L онлайн-канала (GMV, валовая прибыль, EBITDA, FCF)</div>
+            <div class="domain-item">Расчёт юнит-экономики (стоимость сборки, доставки, поддержки на заказ)</div>
+            <div class="domain-item">Моделирование CAPEX и OPEX при запуске дарксторов</div>
+            <div class="domain-item">Расчёт IRR и сроков окупаемости</div>
+            <div class="domain-item">Сценарное моделирование (оптимистичный / базовый / пессимистичный)</div>
+            <div class="domain-item">Формирование коммерческого предложения для партнёров и инвесторов</div>
+        </div>
+    </section>
+
+    <!-- 3 -->
+    <section class="domain-section" id="s3">
+        <div class="domain-header">
+            <div class="domain-number">3</div>
+            <div class="domain-title">Даркстор: проектирование и запуск</div>
+        </div>
+        <p class="domain-description">Проектирование даркстора как физического объекта — от поиска помещения до ввода в эксплуатацию.</p>
+        <div class="domain-items">
+            <div class="domain-item">Требования к помещению (площадь, высота потолков, электричество, вентиляция, зона разгрузки, подъездные пути)</div>
+            <div class="domain-item">Рекомендации по выбору локации (привязка к зонам доставки, плотность спроса)</div>
+            <div class="domain-item">Оценка помещения под даркстор (подходит / не подходит, что нужно доработать)</div>
+            <div class="domain-item">Функциональное зонирование объекта (dry / fresh / ultra-fresh / frozen, зона сборки, зона отгрузки)</div>
+            <div class="domain-item">Проектирование планограмм и логики размещения ассортимента</div>
+            <div class="domain-item">Расчёт capacity и производственной мощности объекта</div>
+            <div class="domain-item">Требования к оборудованию (стеллажи, холодильное оборудование, ТСД, весы)</div>
+            <div class="domain-item">Roadmap запуска и чеклист ввода в эксплуатацию</div>
+            <div class="domain-item">Сопровождение тестового и полноценного запуска</div>
+        </div>
+    </section>
+
+    <!-- 4 -->
+    <section class="domain-section" id="s4">
+        <div class="domain-header">
+            <div class="domain-number">4</div>
+            <div class="domain-title">Складская логистика</div>
+        </div>
+        <p class="domain-description">Проектирование и оптимизация операционных процессов внутри даркстора — всё, что происходит с товаром от приёмки до готовности к сборке заказа.</p>
+        <div class="domain-items">
+            <div class="domain-item">Проектирование end-to-end логики движения товарных потоков</div>
+            <div class="domain-item">Процессы приёмки товара (контроль качества, работа с расхождениями, документооборот)</div>
+            <div class="domain-item">Размещение товара по зонам хранения с учётом SKU-матрицы и оборачиваемости</div>
+            <div class="domain-item">Контроль сроков годности и ротация товара (FIFO/FEFO)</div>
+            <div class="domain-item">Инвентаризация (полная, выборочная, циклическая)</div>
+            <div class="domain-item">Процессы списания и работы с потерями</div>
+            <div class="domain-item">Оптимизация пропускной способности склада, выявление узких мест</div>
+            <div class="domain-item">Балансировка загрузки зон и ресурсов</div>
+            <div class="domain-item">Инструкции для каждой операции, BPMN-схемы процессов</div>
+            <div class="domain-item">Система показателей: точность остатков, OSA, потери, списания</div>
+        </div>
+    </section>
+
+    <!-- 5 -->
+    <section class="domain-section" id="s5">
+        <div class="domain-header">
+            <div class="domain-number">5</div>
+            <div class="domain-title">Сборка заказов на даркстор</div>
+        </div>
+        <p class="domain-description">Проектирование и оптимизация процесса сборки онлайн-заказов на даркстор. От маршрута сборщика до контроля качества.</p>
+        <div class="domain-items">
+            <div class="domain-item">Проектирование процесса сборки с нуля (end-to-end: от получения заказа до передачи курьеру)</div>
+            <div class="domain-item">Проектирование маршрутов сборщика по складу (навигация, оптимальный порядок обхода)</div>
+            <div class="domain-item">Стандарты упаковки (температурные цепочки, хрупкие товары, расходники)</div>
+            <div class="domain-item">Контроль качества сборки (проверка, фотофиксация, работа с отсутствующим товаром)</div>
+            <div class="domain-item">Процесс замен и корректировок в заказе</div>
+            <div class="domain-item">Инструкции для сборщиков</div>
+            <div class="domain-item">Система показателей: скорость сборки, defect rate, % корректировок, OPH</div>
+            <div class="domain-item">Аудит текущей сборки, поиск узких мест и рекомендации по оптимизации</div>
+        </div>
+    </section>
+
+    <!-- 6 -->
+    <section class="domain-section" id="s6">
+        <div class="domain-header">
+            <div class="domain-number">6</div>
+            <div class="domain-title">Сборка с полок магазинов</div>
+        </div>
+        <p class="domain-description">Проектирование и запуск модели сборки онлайн-заказов из торгового зала розничного магазина. Отдельная операционная модель со своей спецификой.</p>
+        <div class="domain-items">
+            <div class="domain-item">Проектирование end-to-end процесса сборки заказов из торгового зала</div>
+            <div class="domain-item">Логика взаимодействия между офлайн и онлайн потоками внутри магазина</div>
+            <div class="domain-item">Проектирование маршрутов подбора заказов в торговом зале</div>
+            <div class="domain-item">Зоны временного размещения и консолидации заказов перед передачей курьеру</div>
+            <div class="domain-item">Оптимизация размещения ассортимента под омниканальную модель</div>
+            <div class="domain-item">Расчёт capacity модели сборки (пропускная способность магазина по онлайн-заказам)</div>
+            <div class="domain-item">Расчёт численности персонала и сменных моделей</div>
+            <div class="domain-item">Roadmap запуска и масштабирования модели сборки по сети</div>
+            <div class="domain-item">Система показателей: производительность, качество сборки, операционные потери</div>
+        </div>
+    </section>
+
+    <!-- 7 -->
+    <section class="domain-section" id="s7">
+        <div class="domain-header">
+            <div class="domain-number">7</div>
+            <div class="domain-title">Доставка</div>
+        </div>
+        <p class="domain-description">Проектирование, запуск и оптимизация доставки последней мили. От карты зон покрытия до системы показателей курьеров.</p>
+        <div class="domain-items">
+            <div class="domain-item">Проектирование и оптимизация зон доставки (какой склад/магазин куда возит, оптимальные границы зон)</div>
+            <div class="domain-item">Настройка процесса назначения заказов на курьеров (батчинг, приоритеты, автоматизация)</div>
+            <div class="domain-item">Маршрутизация и управление SLA доставки</div>
+            <div class="domain-item">Выбор модели курьерской службы: собственные курьеры, партнёрские, гибрид</div>
+            <div class="domain-item">Процессы передачи заказа от сборщика курьеру</div>
+            <div class="domain-item">Процессы работы курьера на адресе (верификация, передача, оплата)</div>
+            <div class="domain-item">Инструкции и скрипты для курьеров</div>
+            <div class="domain-item">Система показателей: % своевременных доставок, заказов в час, стоимость доставки</div>
+        </div>
+    </section>
+
+    <!-- 8 -->
+    <section class="domain-section" id="s8">
+        <div class="domain-header">
+            <div class="domain-number">8</div>
+            <div class="domain-title">Click & Collect / самовывоз</div>
+        </div>
+        <p class="domain-description">Проектирование и запуск модели самовывоза заказов. Отдельный процесс со своей логистикой, зонами хранения и клиентским опытом.</p>
+        <div class="domain-items">
+            <div class="domain-item">Проектирование процесса от оформления заказа до выдачи клиенту</div>
+            <div class="domain-item">Определение точек выдачи (в магазине, отдельные пункты, постаматы)</div>
+            <div class="domain-item">Проектирование зоны хранения собранных заказов (температурные режимы, сроки хранения)</div>
+            <div class="domain-item">Процессы уведомления клиента (готовность, напоминания, истечение срока хранения)</div>
+            <div class="domain-item">Процессы верификации и выдачи заказа</div>
+            <div class="domain-item">Процессы работы с невостребованными заказами</div>
+            <div class="domain-item">Интеграция с клиентским приложением</div>
+            <div class="domain-item">Система показателей: время ожидания, % невостребованных заказов, NPS</div>
+        </div>
+    </section>
+
+    <!-- 9 -->
+    <section class="domain-section" id="s9">
+        <div class="domain-header">
+            <div class="domain-number">9</div>
+            <div class="domain-title">Кухня / dark kitchen</div>
+        </div>
+        <p class="domain-description">Проектирование и запуск кухни на даркстор — приготовление готовой еды, выпечки, салатов, напитков для продажи через онлайн-канал.</p>
+        <div class="domain-items">
+            <div class="domain-item">Проектирование кухонной зоны на дарксторе (планировка, оборудование, требования к площади от 10 м&sup2;)</div>
+            <div class="domain-item">Формирование меню и рецептур (400+ SKU из опыта: пицца, салаты, обеды, выпечка, кофе, соки)</div>
+            <div class="domain-item">Операционные процессы кухни (приготовление, хранение, пополнение ингредиентов)</div>
+            <div class="domain-item">Использование ингредиентов из ассортимента даркстора</div>
+            <div class="domain-item">Требования к food safety и санитарным нормам</div>
+            <div class="domain-item">Инструкции для поваров</div>
+            <div class="domain-item">Система показателей для кухни</div>
+        </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="domain-section" id="s10">
+        <div class="domain-header">
+            <div class="domain-number">10</div>
+            <div class="domain-title">Клиентское приложение и сайт</div>
+        </div>
+        <p class="domain-description">Формирование продуктовых требований к клиентскому приложению и сайту для e-grocery. Функциональность, UX, продуктовая стратегия.</p>
+        <div class="domain-items">
+            <div class="domain-item">Формирование продуктовой стратегии и roadmap онлайн-канала</div>
+            <div class="domain-item">Описание функциональных требований (каталог, поиск, корзина, оформление заказа, трекинг)</div>
+            <div class="domain-item">Требования к промо-инструментам (карусель промо-блоков, динамические скидки)</div>
+            <div class="domain-item">Модуль «Рецепты» (подбор ингредиентов для блюда)</div>
+            <div class="domain-item">Программа лояльности и уведомления</div>
+            <div class="domain-item">Поддержка мессенджеров и чат поддержки</div>
+            <div class="domain-item">Подготовка feature matrix и BRD</div>
+            <div class="domain-item">Продуктовый аудит текущего приложения и рекомендации по UX и конверсии</div>
+        </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="domain-section" id="s11">
+        <div class="domain-header">
+            <div class="domain-number">11</div>
+            <div class="domain-title">Приложение сборщика</div>
+        </div>
+        <p class="domain-description">Формирование требований к приложению сборщика — основной инструмент работы на дарксторе и в магазине.</p>
+        <div class="domain-items">
+            <div class="domain-item">Описание функциональных требований (получение задач, сборка, контроль остатков, приёмка)</div>
+            <div class="domain-item">Навигация сборщика по складу/магазину</div>
+            <div class="domain-item">Интерфейс для работы с заменами и отсутствующими товарами</div>
+            <div class="domain-item">Разделение задач между несколькими исполнителями</div>
+            <div class="domain-item">Языковая локализация и интерфейс для быстрого обучения</div>
+            <div class="domain-item">Интеграция с WMS</div>
+            <div class="domain-item">Независимое приложение для терминала сбора данных (ТСД)</div>
+            <div class="domain-item">Ролевые модели управления с разными уровнями доступа</div>
+        </div>
+    </section>
+
+    <!-- 12 -->
+    <section class="domain-section" id="s12">
+        <div class="domain-header">
+            <div class="domain-number">12</div>
+            <div class="domain-title">Приложение курьера и диспетчерская</div>
+        </div>
+        <p class="domain-description">Формирование требований к приложению курьера и системе диспетчеризации.</p>
+        <div class="domain-items">
+            <div class="domain-item">Требования к приложению курьера (информация о заказе, маршрут, статусы, навигация)</div>
+            <div class="domain-item">Личный кабинет курьера (история заказов, кошелёк, обращение в поддержку)</div>
+            <div class="domain-item">Языковая локализация</div>
+            <div class="domain-item">Автоматическое назначение заказов на курьеров (полная автоматизация диспетчерской)</div>
+            <div class="domain-item">Батчинг (назначение нескольких заказов одному курьеру)</div>
+            <div class="domain-item">Автоматическое построение маршрутов и перенаправление на навигационные приложения</div>
+            <div class="domain-item">Автоматизированный расчёт заработных плат курьеров</div>
+            <div class="domain-item">Управление сменами курьеров в реальном времени</div>
+        </div>
+    </section>
+
+    <!-- 13 -->
+    <section class="domain-section" id="s13">
+        <div class="domain-header">
+            <div class="domain-number">13</div>
+            <div class="domain-title">Ассортимент, категорийный менеджмент и ценообразование</div>
+        </div>
+        <p class="domain-description">Формирование ассортиментной стратегии для онлайн-канала. Категорийное управление, ценовая стратегия, анализ проникновения категорий в онлайн.</p>
+        <div class="domain-items">
+            <div class="domain-item">Формирование ассортиментной матрицы для даркстора / онлайн-канала</div>
+            <div class="domain-item">Анализ категорийного проникновения в онлайн (потенциал роста)</div>
+            <div class="domain-item">Ценовая стратегия онлайн-канала (разница цен онлайн/офлайн, динамическое ценообразование)</div>
+            <div class="domain-item">Ценовая стратегия по каналам (свой канал vs маркетплейсы)</div>
+            <div class="domain-item">Работа с товарами-генераторами трафика</div>
+            <div class="domain-item">Управление стабильностью ассортимента (min SKU, доступность для онлайн-клиента)</div>
+            <div class="domain-item">Стратегия СТМ (private label) в онлайн-канале</div>
+            <div class="domain-item">Рекомендации по ротации и обновлению ассортимента</div>
+        </div>
+    </section>
+
+    <!-- 14 -->
+    <section class="domain-section" id="s14">
+        <div class="domain-header">
+            <div class="domain-number">14</div>
+            <div class="domain-title">Контент и каталог</div>
+        </div>
+        <p class="domain-description">Организация процессов создания и управления товарным контентом. Каталог, карточки товаров, мерчандайзинг витрины.</p>
+        <div class="domain-items">
+            <div class="domain-item">Проектирование процесса создания карточек товаров (описания, характеристики, атрибуты)</div>
+            <div class="domain-item">Требования к фотоконтенту (фото товаров, форматы, ретушь)</div>
+            <div class="domain-item">Проектирование структуры каталога (категории, кластеры, группы)</div>
+            <div class="domain-item">Мерчандайзинг витрины (сортировки, динамические категории, товары-герои, бандлы)</div>
+            <div class="domain-item">Промо- и мерчандайзинговые инструменты</div>
+            <div class="domain-item">Шаблоны для массовой загрузки товаров</div>
+            <div class="domain-item">Рекомендации по работе с PIM-системой</div>
+            <div class="domain-item">Процессы актуализации контента и контроля качества данных</div>
+        </div>
+    </section>
+
+    <!-- 15 -->
+    <section class="domain-section" id="s15">
+        <div class="domain-header">
+            <div class="domain-number">15</div>
+            <div class="domain-title">Закупки и supply chain</div>
+        </div>
+        <p class="domain-description">Проектирование и оптимизация цепочки поставок для онлайн-канала. От заказа поставщику до полки даркстора.</p>
+        <div class="domain-items">
+            <div class="domain-item">Проектирование процесса закупок на даркстор (заказы поставщикам, графики поставок)</div>
+            <div class="domain-item">Автоматизация заказов (автозаказ на основе прогноза спроса и остатков)</div>
+            <div class="domain-item">Управление страховыми запасами по SKU/категориям</div>
+            <div class="domain-item">Настройка цепочки поставок (РЦ / поставщик &rarr; даркстор)</div>
+            <div class="domain-item">Процессы работы с поставщиками (доверительная приёмка, графики)</div>
+            <div class="domain-item">Рекомендации по прогнозированию спроса</div>
+            <div class="domain-item">Управление сроками годности в цепочке поставок</div>
+            <div class="domain-item">Система показателей: оборачиваемость, доступность товара, потери, точность прогноза</div>
+        </div>
+    </section>
+
+    <!-- 16 -->
+    <section class="domain-section" id="s16">
+        <div class="domain-header">
+            <div class="domain-number">16</div>
+            <div class="domain-title">Маркетинг e-com</div>
+        </div>
+        <p class="domain-description">Разработка маркетинговой стратегии онлайн-канала. Привлечение, удержание, промо-механики.</p>
+        <div class="domain-items">
+            <div class="domain-item">Стратегия привлечения клиентов и управление CAC</div>
+            <div class="domain-item">Каналы привлечения (перформанс, органика, реферальные программы)</div>
+            <div class="domain-item">Проектирование промо-механик (скидки, бандлы, промокоды, акции, купоны)</div>
+            <div class="domain-item">CRM и программа лояльности для онлайн</div>
+            <div class="domain-item">Стратегия удержания (пуши, персонализация, триггерные коммуникации)</div>
+            <div class="domain-item">Маркетинговая стратегия запуска (launch marketing)</div>
+            <div class="domain-item">Система показателей: CAC, LTV, retention, частота заказов, средний чек</div>
+        </div>
+    </section>
+
+    <!-- 17 -->
+    <section class="domain-section" id="s17">
+        <div class="domain-header">
+            <div class="domain-number">17</div>
+            <div class="domain-title">Маркетплейсы и агрегаторы</div>
+        </div>
+        <p class="domain-description">Выход и работа на внешних площадках. Маркетинг на площадках, операционное взаимодействие, управление и развитие канала.</p>
+
+        <p class="subsection-title">Маркетинг и продвижение на площадках</p>
+        <div class="domain-items">
+            <div class="domain-item">Продвижение и промо-инструменты на каждой площадке</div>
+            <div class="domain-item">Управление карточками и контентом под требования площадки</div>
+            <div class="domain-item">Рекламные инструменты и участие в акциях площадок</div>
+        </div>
+
+        <p class="subsection-title">Операционное взаимодействие</p>
+        <div class="domain-items">
+            <div class="domain-item">Процессы приёма заказов от площадок</div>
+            <div class="domain-item">Сборка и передача заказов курьерам площадки</div>
+            <div class="domain-item">SLA и процессы отмен/возвратов с каждой площадкой</div>
+        </div>
+
+        <p class="subsection-title">Менеджмент и развитие канала</p>
+        <div class="domain-items">
+            <div class="domain-item">Выбор площадок и стратегия присутствия</div>
+            <div class="domain-item">Переговорная стратегия (условия, комиссии)</div>
+            <div class="domain-item">Мультиканальное управление (дифференциация ассортимента и цен)</div>
+            <div class="domain-item">Аналитика эффективности каждой площадки</div>
+        </div>
+    </section>
+
+    <!-- 18 -->
+    <section class="domain-section" id="s18">
+        <div class="domain-header">
+            <div class="domain-number">18</div>
+            <div class="domain-title">Клиентская поддержка</div>
+        </div>
+        <p class="domain-description">Проектирование и запуск клиентской поддержки для онлайн-канала. Структура, процессы, инструменты, скрипты.</p>
+        <div class="domain-items">
+            <div class="domain-item">Проектирование модели поддержки с нуля (Tier 1/2, бэк-офис, QA, контент, 24/7 или нет)</div>
+            <div class="domain-item">Карты процессов для каждого типа обращений (отмена, возврат, компенсация, жалоба)</div>
+            <div class="domain-item">Матрицы компенсаций и отмен</div>
+            <div class="domain-item">Скрипты общения с клиентами</div>
+            <div class="domain-item">Макросы, шаблоны ответов, FAQ, база знаний</div>
+            <div class="domain-item">Настройка каналов поддержки (чат в приложении, телефон, мессенджеры, email)</div>
+            <div class="domain-item">Подбор и настройка инструментов (helpdesk, тикет-система, order panel)</div>
+            <div class="domain-item">Аудит текущей поддержки и рекомендации по оптимизации</div>
+            <div class="domain-item">Система показателей: SLA, AHT, CSAT, QA score, CPO/CPT</div>
+        </div>
+    </section>
+
+    <!-- 19 -->
+    <section class="domain-section" id="s19">
+        <div class="domain-header">
+            <div class="domain-number">19</div>
+            <div class="domain-title">Поддержка сотрудников</div>
+        </div>
+        <p class="domain-description">Проектирование внутренней поддержки для линейного персонала — сборщиков, курьеров, кладовщиков, поваров.</p>
+        <div class="domain-items">
+            <div class="domain-item">Проектирование модели внутренней поддержки (каналы, уровни, эскалация)</div>
+            <div class="domain-item">Процессы поддержки сборщиков (проблемы со сборкой, замены, сбои приложения)</div>
+            <div class="domain-item">Процессы поддержки курьеров (проблемы на адресе, отмены, возвраты, ДТП)</div>
+            <div class="domain-item">Процессы поддержки кладовщиков (расхождения при приёмке, проблемы с оборудованием)</div>
+            <div class="domain-item">Скрипты и инструкции для операторов внутренней поддержки</div>
+            <div class="domain-item">Настройка инструментов (чат, трекер, база знаний)</div>
+            <div class="domain-item">Техническая поддержка (баги, инциденты, эскалация в разработку)</div>
+            <div class="domain-item">Система показателей: время решения, удовлетворённость сотрудников</div>
+        </div>
+    </section>
+
+    <!-- 20 -->
+    <section class="domain-section" id="s20">
+        <div class="domain-header">
+            <div class="domain-number">20</div>
+            <div class="domain-title">HR и персонал</div>
+        </div>
+        <p class="domain-description">Проектирование HR-процессов для даркстора и e-com подразделения. Оргструктура, наём, обучение, мотивация, управление сменами.</p>
+        <div class="domain-items">
+            <div class="domain-item">Проектирование оргструктуры даркстора / e-com подразделения</div>
+            <div class="domain-item">Должностные инструкции для каждой роли</div>
+            <div class="domain-item">Рекомендации по каналам и воронке найма, расчёт стоимости найма</div>
+            <div class="domain-item">Программы обучения и адаптации (онлайн-курсы, аттестация, наставничество)</div>
+            <div class="domain-item">Проектирование системы мотивации и KPI для каждой роли</div>
+            <div class="domain-item">Реферальные программы</div>
+            <div class="domain-item">Workforce planning: методика расчёта количества персонала (OPH/IPH модель)</div>
+            <div class="domain-item">Управление сменами и графиками работы</div>
+        </div>
+    </section>
+
+    <!-- 21 -->
+    <section class="domain-section" id="s21">
+        <div class="domain-header">
+            <div class="domain-number">21</div>
+            <div class="domain-title">Аналитика и KPI</div>
+        </div>
+        <p class="domain-description">Проектирование системы показателей и отчётности для e-grocery бизнеса. От метрик линейного сотрудника до дашбордов для директора.</p>
+        <div class="domain-items">
+            <div class="domain-item">Проектирование иерархии KPI (от линейного персонала до топ-менеджмента)</div>
+            <div class="domain-item">Референсные KPI по каждому домену (сборка, доставка, склад, поддержка, коммерция, маркетинг)</div>
+            <div class="domain-item">Бенчмарки рынка e-grocery по ключевым метрикам</div>
+            <div class="domain-item">Проектирование дашбордов и управленческой отчётности</div>
+            <div class="domain-item">Рекомендации по архитектуре данных (DWH, источники, базовые отчёты)</div>
+            <div class="domain-item">Гео-аналитика (анализ зон покрытия, потенциал локаций)</div>
+            <div class="domain-item">Аудит текущей аналитики и рекомендации по развитию</div>
+        </div>
+    </section>
+
+    <!-- 22 -->
+    <section class="domain-section" id="s22">
+        <div class="domain-header">
+            <div class="domain-number">22</div>
+            <div class="domain-title">Операционная эффективность</div>
+        </div>
+        <p class="domain-description">Диагностика и повышение эффективности текущих операций. Аудит, оптимизация затрат, стандартизация, управление качеством.</p>
+        <div class="domain-items">
+            <div class="domain-item">Аудит текущих операционных процессов (gap analysis: as is &rarr; to be, BPMN-схемы)</div>
+            <div class="domain-item">Выявление системных ограничений и узких мест</div>
+            <div class="domain-item">Анализ структуры операционных расходов и инициативы по снижению затрат</div>
+            <div class="domain-item">Оптимизация использования трудовых ресурсов</div>
+            <div class="domain-item">Подготовка операционных стандартов (SOP), регламентов, инструкций</div>
+            <div class="domain-item">Построение системы управления качеством (MD Audit, QA, контрольные точки)</div>
+            <div class="domain-item">Внедрение системы регулярного операционного управления</div>
+            <div class="domain-item">Настройка процессов мониторинга KPI и управленческой отчётности</div>
+        </div>
+    </section>
+
+    <!-- 23 -->
+    <section class="domain-section" id="s23">
+        <div class="domain-header">
+            <div class="domain-number">23</div>
+            <div class="domain-title">IT-архитектура и интеграции</div>
+        </div>
+        <p class="domain-description">Рекомендации по выбору и проектированию IT-ландшафта для e-grocery. Системы, интеграции, платёжный флоу.</p>
+        <div class="domain-items">
+            <div class="domain-item">Рекомендации по набору IT-систем (WMS, OMS, ERP, PIM, диспетчерская, support tools)</div>
+            <div class="domain-item">Проектирование целевой IT-архитектуры и схемы взаимодействия систем</div>
+            <div class="domain-item">Требования к интеграциям между системами (API, форматы данных)</div>
+            <div class="domain-item">Проектирование платёжного флоу (онлайн-оплата, наличные, POS-терминалы, чеки, возвраты)</div>
+            <div class="domain-item">Требования к инфраструктуре (хостинг, SaaS-модель, хранение данных)</div>
+            <div class="domain-item">Требования к персональным данным и безопасности</div>
+        </div>
+    </section>
+
+    <!-- 24 -->
+    <section class="domain-section" id="s24">
+        <div class="domain-header">
+            <div class="domain-number">24</div>
+            <div class="domain-title">Обучение команды клиента</div>
+        </div>
+        <p class="domain-description">Передача экспертизы команде клиента — чтобы после завершения проекта клиент мог работать самостоятельно.</p>
+        <div class="domain-items">
+            <div class="domain-item">Проведение серий обучающих сессий по каждой системе и процессу</div>
+            <div class="domain-item">Подготовка учебных материалов, инструкций, видеодемо</div>
+            <div class="domain-item">Проведение UAT — проверка, что команда освоила процессы</div>
+            <div class="domain-item">Competence matrix — оценка компетенций команды до и после обучения</div>
+            <div class="domain-item">Формирование базы знаний (wiki, FAQ, инструкции)</div>
+            <div class="domain-item">Сопровождение команды в период soft launch и grand launch</div>
+            <div class="domain-item">Поддержка после запуска (ответы на вопросы, разбор сложных кейсов)</div>
+        </div>
+    </section>
+
+</div>
+
+<footer class="footer">
+    <p>2026</p>
+</footer>
+
+<script>
+    // Highlight active nav on scroll
+    const sections = document.querySelectorAll('.domain-section');
+    const navLinks = document.querySelectorAll('.nav a');
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const id = entry.target.getAttribute('id');
+                navLinks.forEach(link => {
+                    link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+                });
+            }
+        });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+
+    sections.forEach(section => observer.observe(section));
+</script>
+
+</body>
+</html>
